@@ -1,0 +1,6 @@
+[Unit]
+Description=Power the Bluetooth adapter and enable LE
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lionchief-hci-init

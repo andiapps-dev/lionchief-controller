@@ -1,0 +1,15 @@
+#!/bin/bash
+# For machines that do not run bluetoothd: powers the adapter and enables LE.
+# Works with whichever hciN exists, and does nothing if it is already set up.
+# Needs hciconfig and btmgmt (BlueZ).
+dev=$(ls /sys/class/bluetooth | grep -m1 -x 'hci[0-9]*') || { echo "no Bluetooth adapter"; exit 1; }
+# btmgmt silently does nothing if stdin is /dev/null (as under systemd), so
+# hold a pipe open for each call.
+mgmt() { sleep 2 | timeout 10 btmgmt --index "${dev#hci}" "$@"; }
+settings=$(mgmt info | grep 'current settings')
+[[ " $settings " == *" powered "* && " $settings " == *" le "* ]] && exit 0
+echo "initialising $dev ($settings)"
+hciconfig "$dev" up || { hciconfig "$dev" reset; hciconfig "$dev" up; }
+for c in "le on" "connectable on" "bondable on" "ssp on"; do
+	mgmt $c || true
+done

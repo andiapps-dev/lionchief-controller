@@ -1,0 +1,11 @@
+services:
+  lionchief-controller:
+    image: ghcr.io/andiapps-dev/lionchief-controller:latest
+    build: .
+    # Required: Bluetooth sockets exist only in the host's network namespace.
+    network_mode: host
+    environment:
+      PORT: "8080"
+      # TZ: America/New_York
+      # LIONCHIEF_ADDR_TYPE: random
+    restart: unless-stopped

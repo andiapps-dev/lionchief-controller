@@ -1,0 +1,10 @@
+[Unit]
+Description=Re-check the Bluetooth adapter after resets or replugs
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

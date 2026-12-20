@@ -1,0 +1,5 @@
+{
+  "description": "Self-hosted HTTP API for Lionel LionChief trains over Bluetooth LE: speed, horn, bell, speech and volume. A single Go binary with no BlueZ tools.",
+  "homepage": "",
+  "topics": ["lionel", "lionchief", "model-trains", "bluetooth-low-energy", "ble", "home-automation", "home-assistant", "golang", "self-hosted", "docker"]
+}
