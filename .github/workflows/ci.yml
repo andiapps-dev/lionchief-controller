@@ -19,6 +19,9 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: "1.27"
+          check-latest: true
+      - name: Check formatting
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
       - name: Vet, build and test with the coverage gate
         run: ./test.sh
       - uses: actions/upload-artifact@v7
@@ -26,6 +29,8 @@ jobs:
           name: coverage-html
           path: coverage.html
 
+  # Separate from `test` so a Dockerfile or base-image problem is never
+  # mistaken for a Go one, and base-image bumps actually get built.
   docker-build:
     runs-on: ubuntu-latest
     steps:

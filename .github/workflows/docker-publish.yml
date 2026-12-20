@@ -9,6 +9,9 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
@@ -58,7 +61,7 @@ jobs:
           awk -v ver="$version" '
             /^## \[/ {
               if (found) exit
-              if (index($0, "[" ver "]")) { found=1 }
+              if (index($0, "[" ver "]")) { found=1; next }
               next
             }
             found { print }

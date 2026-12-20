@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 // lionchief-controller is a small HTTP API that drives a Lionel LionChief
 // train over Bluetooth Low Energy.

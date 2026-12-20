@@ -141,6 +141,4 @@ creates a GitHub Release.
 
 ## License
 
-GNU Affero General Public License v3.0 or later: see [LICENSE](LICENSE). If
-you run a modified version as a network service, you must offer its source to
-the people using it.
+MIT: see [LICENSE](LICENSE).
